@@ -1,0 +1,44 @@
+[
+  {
+    "id": "raaz-care-1m",
+    "provider": "Raaz MD",
+    "plan": "Care package · 1 month",
+    "is_own": true,
+    "duration_months": 1,
+    "comparison_scope": "care_package",
+    "total_inr": 2899,
+    "fees_included": false,
+    "snapshot": true,
+    "inclusions_en": [],
+    "source": "User-supplied pricing screenshot · pricings/Pasted Image.png",
+    "verified_on": null
+  },
+  {
+    "id": "raaz-care-2m",
+    "provider": "Raaz MD",
+    "plan": "Care package · 2 months",
+    "is_own": true,
+    "duration_months": 2,
+    "comparison_scope": "care_package",
+    "total_inr": 5499,
+    "fees_included": false,
+    "snapshot": true,
+    "inclusions_en": [],
+    "source": "User-supplied pricing screenshot · pricings/Pasted Image.png",
+    "verified_on": null
+  },
+  {
+    "id": "raaz-care-3m",
+    "provider": "Raaz MD",
+    "plan": "Care package · 3 months",
+    "is_own": true,
+    "duration_months": 3,
+    "comparison_scope": "care_package",
+    "total_inr": 7499,
+    "fees_included": false,
+    "snapshot": true,
+    "inclusions_en": ["doctor follow-ups", "prescribed medicines", "health coaching", "app support"],
+    "source": "User-supplied pricing screenshot · pricings/Pasted Image.png",
+    "verified_on": null
+  }
+]

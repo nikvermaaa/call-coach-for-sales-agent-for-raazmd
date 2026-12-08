@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6eb">
+  <meta name="description" content="See how the action model, customer-blocker rules, rep-reply evidence, and price book work together during a call.">
+  <title>System architecture · Raaz MD Call Coach</title>
+  <link rel="icon" href="../art/icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../walkthrough.js" defer></script>
+</head>
+<body data-page="architecture">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead"><div class="shell masthead-inner">
+    <a class="brand" aria-label="Raaz MD Call Coach" href="../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong>Raaz MD</strong><small>Call Coach</small></span></a>
+    <nav aria-label="Project pages"><a href="../index.html">Brainstorm</a><a href="../user-flow/index.html">User flow</a><a href="../architecture/index.html" aria-current="page">System architecture</a><a href="../dashboard/index.html">Internal dashboard</a></nav>
+  </div></header>
+  <main id="main" class="shell">
+    <header class="intro">
+      <h1>From voice to decision</h1>
+      <p>See how the action model, blocker checks, rep-reply evidence, and verified offer data work together during a call.</p>
+      <p class="stack-jump"><a href="#tech-stack">See the tech stack and glossary</a></p>
+      <div class="mode-switch" role="group" aria-label="Choose workflow"><button type="button" data-group="0" aria-pressed="false">Live processing</button><button type="button" data-group="1" aria-pressed="true">Training and blocker rules</button></div>
+    </header>
+
+    <section id="walkthrough" class="walkthrough" aria-label="System architecture interactive walkthrough">
+      <div class="exhibit" id="exhibit" data-kind="training" data-key="train">
+        <div class="scenic-area" aria-hidden="true">
+          <p class="scene-note">Illustrative example</p>
+          <div class="scene-field">
+            <div class="actor" id="actor"><img id="actor-image" src="../art/reviewer.webp" alt="" width="570" height="440" fetchpriority="high" decoding="async">
+              <span class="typing-feedback"><i></i><i></i><i></i></span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="moving-packet"></span></div>
+            <div class="paper"><span id="paper-kicker">Labeled turn</span><strong id="payload">“That’s over my budget.”</strong><div class="waveform"><i style="--value:34%"></i><i style="--value:59%"></i><i style="--value:35%"></i><i style="--value:77%"></i><i style="--value:54%"></i><i style="--value:94%"></i><i style="--value:60%"></i><i style="--value:48%"></i><i style="--value:82%"></i><i style="--value:43%"></i><i style="--value:72%"></i><i style="--value:53%"></i></div></div>
+            <div class="machine"><div class="screen"><strong id="machine-text">Intent model</strong><div class="screen-lines"><i></i><i></i><i></i></div></div><div class="console-lights"><i></i><i></i></div></div>
+            <div class="result-box">
+              <strong id="outcome">Recognize a budget concern</strong>
+              <div class="weight-chart" id="weight-chart"><div class="weight-row"><span>Acknowledge affordability</span><i style="--weight:85%"></i></div><div class="weight-row"><span>Offer alternative</span><i style="--weight:37%"></i></div><div class="weight-row"><span>Stay quiet</span><i style="--weight:23%"></i></div></div>
+              <div class="status-chart" id="status-chart"><i style="--value:34%"></i><i style="--value:59%"></i><i style="--value:35%"></i><i style="--value:77%"></i><i style="--value:54%"></i><i style="--value:94%"></i><i style="--value:60%"></i><i style="--value:48%"></i><i style="--value:82%"></i><i style="--value:43%"></i><i style="--value:72%"></i><i style="--value:53%"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-bar">
+          <button type="button" id="play" class="play" aria-label="Play sequence"><span aria-hidden="true" id="play-symbol">▶</span></button>
+      <div class="steps" id="steps" role="group" aria-label="Jump to a step"><button type="button" data-step="0">Read past calls</button><button type="button" data-step="1">Label examples</button><button type="button" data-step="2" aria-current="step">Learn customer intent</button><button type="button" data-step="3">Compare rep replies</button><button type="button" data-step="4">Track the blocker</button><button type="button" data-step="5">Check the model</button><button type="button" data-step="6">Combine both layers</button></div>
+          <span id="counter" class="counter">03 / 07</span>
+        </div>
+      </div>
+      <div class="stage-context" id="stage-context" aria-live="polite" aria-atomic="true">
+        <dl class="specs">
+          <div><dt>Input</dt><dd id="input-detail">Labeled customer turns</dd></div>
+          <div><dt id="process-label">Model</dt><dd id="process-detail">Learn from recurring clues</dd></div>
+          <div><dt>Output</dt><dd id="output-detail">Scores for 11 possible actions</dd></div>
+        </dl>
+        <article class="detail">
+          <div><span id="detail-number" class="eyebrow">STEP 03</span><h2 id="detail-heading">Part 1 · Learn what the customer means</h2></div>
+          <div><p id="detail-copy">The intent model learns to recognize situations like asking for a price, saying it costs too much, or asking for another plan. Each labeled example shows the model which action fits what the customer said.</p><p id="detail-tech">Multinomial logistic regression adjusts scores over 32 passes using words, word pairs, fragments of words, Roman Hindi, timing, and earlier-call details. Purchase outcomes go into the separate reply analysis.</p></div>
+        </article>
+      </div>
+      <p class="interaction-note">Select a step or play the sequence</p>
+      <script type="application/json" id="walkthrough-data">
+{
+  "groups": [
+    {
+      "label": "Live processing",
+      "kind": "live",
+      "art": "rep",
+      "steps": [
+        {
+          "key": "ingest",
+          "short": "Capture audio",
+          "payload": "30 ms audio frames",
+          "machine": "Python audio bridge",
+          "outcome": "16 kHz mono PCM",
+          "specs": [
+            "Recording or phone adapter",
+            "PyAV or PCM adapter",
+            "16-bit audio frames"
+          ],
+          "heading": "Capture the input",
+          "detail": "A recording replay or live phone adapter feeds mono PCM through the local bridge. Saved replay joins later with existing speaker labels and timestamps.",
+          "tech": "PyAV extracts and resamples recordings to signed 16-bit mono PCM. The bridge sends 480 samples per frame, or 30 ms at 16 kHz."
+        },
+        {
+          "key": "transcribe",
+          "short": "Transcribe",
+          "payload": "16 kHz mono PCM",
+          "machine": "Deepgram Nova-3",
+          "outcome": "Text + speaker IDs",
+          "specs": [
+            "PCM over WebSocket",
+            "Multilingual speech recognition",
+            "Partial and final text"
+          ],
+          "heading": "Stream the transcript",
+          "detail": "Deepgram Nova-3 receives audio at call pace and returns partial and final text with speaker IDs. The browser can update as turns arrive.",
+          "tech": "The bridge sends PCM, audio represented as a stream of numbers, over a WebSocket with English and Hindi hints. The app groups words into turns using speaker changes, pauses, and punctuation."
+        },
+        {
+          "key": "roles",
+          "short": "Resolve roles",
+          "payload": "Speaker IDs + text",
+          "machine": "Rules · Gemini / Groq",
+          "outcome": "Rep and customer",
+          "specs": [
+            "Diarized transcript",
+            "Local rules and optional resolver",
+            "Speaker roles"
+          ],
+          "heading": "Resolve who is speaking",
+          "detail": "Local rules use openings and dialogue cues. For ambiguous turns, the selected Gemini or Groq provider can map speaker IDs from transcript text. Once roles are known, the local coach can evaluate customer turns.",
+          "tech": "The optional resolver receives transcript text and speaker IDs. It checks the returned role mapping and falls back to local rules when needed."
+        },
+        {
+          "key": "decide",
+          "short": "Understand the customer",
+          "payload": "Budget concern",
+          "machine": "Local classifier",
+          "outcome": "Acknowledge affordability",
+          "specs": [
+            "Recent turns and call context",
+            "Intent rules and logistic regression",
+            "Candidate action"
+          ],
+          "heading": "Work out what the customer needs",
+          "detail": "The coach reads the customer’s words and the recent conversation. A clear phrase can trigger a cue while the customer is still speaking. Otherwise, the trained model scores the completed turn and waits if it is unsure.",
+          "tech": "Phrase rules handle clear requests. Logistic regression scores 11 actions using recent turns, call timing, and earlier calls. The top score must reach 0.48 and lead the second score by at least 0.10."
+        },
+        {
+          "key": "guard",
+          "short": "Choose what to say",
+          "payload": "Candidate action",
+          "machine": "Timing and offer checks",
+          "outcome": "Grounded wording",
+          "specs": [
+            "Candidate action and cue timing",
+            "Playbook and verified price book",
+            "Eligible cue or stay quiet"
+          ],
+          "heading": "Turn the action into a useful reply",
+          "detail": "The call review favored giving a concrete figure after a price question. If the customer asks about two months, the coach looks for that plan in the price book and gives the rep an English line to say. If the total is uncertain, the rep can confirm it at checkout.",
+          "tech": "Exact totals require current verification and fee coverage. Comparisons match duration and scope. The coach holds cues during rep speech and suppresses identical repeats for 12 seconds."
+        },
+        {
+          "key": "deliver",
+          "short": "Show cue",
+          "payload": "Eligible cue",
+          "machine": "Server-Sent Events",
+          "outcome": "Rep sees a suggestion",
+          "specs": [
+            "Cues and transcript events",
+            "Local HTTP + browser EventSource",
+            "Visible cue and timing log"
+          ],
+          "heading": "Render and measure",
+          "detail": "The browser receives replay responses or server-sent events. It displays the transcript and any cue, records the visible-card time, and exports prompt actions and timing per session.",
+          "tech": "EventSource can resume using sequence IDs while events remain in the local buffer. Measure decision time, paced text-to-card, and speech-end-to-card separately."
+        }
+      ]
+    },
+    {
+      "label": "How the coach builds and learns",
+      "kind": "training",
+      "art": "reviewer",
+      "steps": [
+        {
+          "key": "dataset",
+          "short": "Read past calls",
+          "payload": "Redacted transcript",
+          "machine": "Six-turn snapshot",
+          "outcome": "441 pairs · 87 purchases",
+          "specs": [
+            "699 calls · 680 transcribed",
+            "Both purchase outcomes",
+            "Customer turns before purchase"
+          ],
+          "heading": "Start with past conversations",
+          "detail": "We have 441 rep–customer pairs: 87 with a recorded purchase and 354 without one. Across their 699 calls, 680 have transcripts. We look at what the customer said, what the rep tried next, and how the next customer turn went.",
+          "tech": "Training examples include only calls before purchase for buyers. Timing, call type, call number, earlier calls, and recent transcript turns are available as features."
+        },
+        {
+          "key": "labels",
+          "short": "Label examples",
+          "payload": "“That’s over my budget.”",
+          "machine": "Next action label",
+          "outcome": "A response-action label",
+          "specs": [
+            "Phrase-matched examples",
+            "15 draft or saved action labels",
+            "Action label, not purchase outcome"
+          ],
+          "heading": "Mark what each customer is asking for",
+          "detail": "A phrase such as “That’s over my budget” can receive an action label like “acknowledge affordability.” The labels tell the action model what kind of response to consider. They do not label whether the customer will buy.",
+          "tech": "Most action labels come from phrase rules; the dataset contains 15 draft or saved action examples. Human review is still needed to check whether each label fits its full conversation."
+        },
+        {
+          "key": "train",
+          "short": "Learn customer intent",
+          "payload": "“That’s over my budget.”",
+          "machine": "Intent model",
+          "outcome": "Scores for 11 response actions",
+          "specs": [
+            "Labeled customer turns",
+            "Learn from recurring clues",
+            "Scores for 11 possible actions"
+          ],
+          "heading": "Part 1 · Learn what the customer means",
+          "detail": "The model learns to match the recent customer turn and call context to one of 11 possible actions, such as clarify the total, acknowledge affordability, or stay quiet. Purchase versus no-purchase is not the model’s prediction target.",
+          "tech": "Multinomial logistic regression adjusts action scores over 32 training passes. Features include words, word pairs, fragments of words, Roman Hindi, call timing, call type, previous calls, and up to six recent transcript lines. The evaluation keeps customers separate between training and review."
+        },
+        {
+          "key": "replies",
+          "short": "Compare rep replies",
+          "payload": "Customer asks about price",
+          "machine": "Compare past replies",
+          "outcome": "Price alone did not separate outcomes",
+          "specs": [
+            "Customer question and the rep’s nearby reply",
+            "Compare cases with and without purchases",
+            "Select supported reply patterns"
+          ],
+          "heading": "Part 2 · See how reps responded",
+          "detail": "After a price question, reps gave a concrete figure for 12 of 19 customers with a recorded purchase and 12 of 25 without one. Because the rates are similar, giving a figure by itself does not explain the different outcomes. We also need to track the concern and what the customer says after the rep answers.",
+          "tech": "These are distinct customers with an analyzable nearby reply. Purchase status belongs to the full rep–customer pair. The counts describe an association, not proof that the reply caused a purchase."
+        },
+        {
+          "key": "blockers",
+          "short": "Track the blocker",
+          "payload": "“That feels too expensive.”",
+          "machine": "Blocker + reply-history rules",
+          "outcome": "Address what remains unanswered",
+          "specs": [
+            "Total, payment timing, value, or plan fit",
+            "Check the rep’s recent answer",
+            "Change the next line when the concern repeats"
+          ],
+          "heading": "Part 3 · Work out what is still unresolved",
+          "detail": "Two customers can say a plan costs too much for different reasons. The coach checks whether the concern is the full total, when payment is due, plan fit, or the value of the support. It also checks the recent rep replies. If the rep already gave the amount and the customer still objects, the next line asks what remains difficult instead of repeating the price.",
+          "tech": "This is a rule layer beside the 11-action model, not a second trained model. Current phrase counts tag affordability in 17 purchase pairs and 45 no-purchase pairs, and unclear totals or extra charges in 40 and 69. Groups can overlap. No human-reviewed blocker labels exist yet."
+        },
+        {
+          "key": "evaluate",
+          "short": "Check the model",
+          "payload": "Held-out customers",
+          "machine": "Action evaluation",
+          "outcome": "114 of 115 labels matched",
+          "specs": [
+            "115 held-out examples",
+            "Agreement measured by action",
+            "Coverage and errors"
+          ],
+          "heading": "Check it on customers the model has never seen",
+          "detail": "The action model matched 114 of 115 held-out labels, but most of those labels were “stay quiet.” This measures agreement with phrase-generated action labels, not whether a human reviewer agrees or whether the suggested action improves sales.",
+          "tech": "Customers, not individual calls, are divided between training and evaluation. Rare actions have very few examples, so the score gives little evidence about their reliability."
+        },
+        {
+          "key": "load",
+          "short": "Combine both layers",
+          "payload": "“How much for two months?”",
+          "machine": "Action + blocker + playbook",
+          "outcome": "A specific next line",
+          "specs": [
+            "Action model and blocker rules",
+            "Recent rep reply and call context",
+            "Price book and English wording"
+          ],
+          "heading": "Put both layers to work on a call",
+          "detail": "For “How much for two months?”, the action model recognizes a price question and the price book can supply the ₹5,499 screenshot example with a reminder to confirm checkout. If the customer then says it is too expensive after hearing that amount, the blocker layer checks what the rep already explained and gives a different, targeted follow-up.",
+          "tech": "The action model and reply-pattern report load from .coach/model.json. Blocker labels come from local rules and recent turns. The playbook supplies English wording; the price book supplies sourced figures. The coach does not claim a competitor is cheaper without a verified, like-for-like price."
+        }
+      ]
+    }
+  ],
+  "initialGroup": 1,
+  "initialStep": 2
+}
+</script>
+    </section>
+    <section class="chapter-index" aria-labelledby="chapter-title">
+      <h2 id="chapter-title">Live processing and model training</h2>
+      <div class="all-group">
+        <h3>Live processing</h3>
+        <ol>
+          <li>
+            <h4>Capture the input</h4>
+            <p>A recording replay or live phone adapter feeds mono PCM through the local bridge. Saved replay joins later with existing speaker labels and timestamps.</p>
+            <p class="chapter-tech">PyAV extracts and resamples recordings to signed 16-bit mono PCM. The bridge sends 480 samples per frame, or 30 ms at 16 kHz.</p>
+          </li>
+          <li>
+            <h4>Stream the transcript</h4>
+            <p>Deepgram Nova-3 receives audio at call pace and returns partial and final text with speaker IDs. The browser can update as turns arrive.</p>
+            <p class="chapter-tech">The bridge sends PCM, audio represented as a stream of numbers, over a WebSocket with English and Hindi hints. The app groups words into turns using speaker changes, pauses, and punctuation.</p>
+          </li>
+          <li>
+            <h4>Resolve who is speaking</h4>
+            <p>Local rules use openings and dialogue cues. For ambiguous turns, the selected Gemini or Groq provider can map speaker IDs from transcript text. Once roles are known, the local coach can evaluate customer turns.</p>
+            <p class="chapter-tech">The optional resolver receives transcript text and speaker IDs. It checks the returned role mapping and falls back to local rules when needed.</p>
+          </li>
+          <li>
+            <h4>Work out what the customer needs</h4>
+            <p>The coach first looks for a clear customer request. If no phrase rule applies, the model scores the completed turn. A separate check estimates the customer’s unresolved concern and sees what the rep has already said, so the next cue can address a different part of the problem.</p>
+            <p class="chapter-tech">Phrase rules can trigger early. Otherwise, logistic regression scores 11 actions; the top score must reach 0.48 and lead the second by at least 0.10. Blocker diagnosis uses rules over the current line and up to six recent turns. It is separate from the trained action model.</p>
+          </li>
+          <li>
+            <h4>Turn the action into a useful reply</h4>
+            <p>A price question may need a clear total, while “that is too expensive” may need a question about what is still difficult. The coach checks the recent exchange before choosing a prepared English line. The rep can adapt it or keep listening.</p>
+            <p class="chapter-tech">Only current, fee-covered prices can be stated as verified totals. Other prices are called examples and need checkout confirmation. Competitor claims require a verified match on duration and scope. Cues pause during rep speech and identical wording is suppressed for 12 seconds.</p>
+          </li>
+          <li>
+            <h4>Render and measure</h4>
+            <p>The browser receives replay responses or server-sent events. It displays the transcript and any cue, records the visible-card time, and exports prompt actions and timing per session.</p>
+            <p class="chapter-tech">EventSource can resume using sequence IDs while events remain in the local buffer. Measure decision time, paced text-to-card, and speech-end-to-card separately.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="all-group">
+        <h3>How the action model learns and the blocker layer works</h3>
+        <ol>
+          <li>
+            <h4>Start with past conversations</h4>
+            <p>We use calls with and without a recorded purchase. The dataset contains 441 rep–customer pairs, 87 with a purchase and 354 without one, across 699 calls. There are transcripts for 680 calls.</p>
+            <p class="chapter-tech">Examples use customer turns before purchase, with the current wording, up to five earlier turns, call type, call number, timing, and earlier-call details. Whole customers stay in one data split.</p>
+          </li>
+          <li>
+            <h4>Mark what each customer is asking for</h4>
+            <p>“That’s over my budget” can get the action label “acknowledge affordability.” Labels tell the action model which kind of reply to consider. They do not tell it whether the customer will buy.</p>
+            <p class="chapter-tech">Most action labels are created by phrase rules. The current data has 15 draft or saved action examples. A reviewer can save a corrected label for a specific customer, call, and line. In AI handoffs, training starts once the rep joins.</p>
+          </li>
+          <li>
+            <h4>Part 1 · Learn what the customer means</h4>
+            <p>The intent model learns to recognize situations like asking for a price, saying it costs too much, or asking for another plan. Each labeled example shows the model which action fits what the customer said.</p>
+            <p class="chapter-tech">Multinomial logistic regression adjusts scores over 32 passes using words, word pairs, fragments of words, Roman Hindi, timing, and earlier-call details. Purchase outcomes go into the separate reply analysis.</p>
+          </li>
+          <li>
+            <h4>Part 2 · See how reps responded</h4>
+            <p>After a price question, reps gave a concrete figure for 12 of 19 customers with a purchase and 12 of 25 without one. The rates are similar, so quoting a price alone does not distinguish the outcomes. We also need to know what concern remained and how the customer responded.</p>
+            <p class="chapter-tech">These counts are distinct customers with an analyzable nearby reply. The purchase outcome belongs to the full rep–customer pair. The comparison describes an association, not proof that a reply caused the purchase.</p>
+          </li>
+          <li>
+            <h4>Part 3 · Track what is still unresolved</h4>
+            <p>Two customers can both say the price feels high for different reasons. The coach checks for affordability, an unclear total, payment timing, a different plan fit, or doubt about value. It also remembers the rep’s recent answer. If the amount has already been quoted, it can ask what remains difficult instead of quoting it again.</p>
+            <p class="chapter-tech">This blocker layer is a small set of auditable rules, not a second trained model. Current phrase counts find affordability in 17 purchase pairs and 45 no-purchase pairs, and total or extra-charge questions in 40 and 69. Categories can overlap. Human-reviewed blocker labels have not been collected yet.</p>
+          </li>
+          <li>
+            <h4>Check it on customers the model has never seen</h4>
+            <p>We trained on 439 turns and checked 115 turns from separate customers. The model matched 114 labels, but most checked turns were labeled “stay quiet.” This result is agreement with phrase-generated labels, not an independent review of suggestion quality.</p>
+            <p class="chapter-tech">A stable customer-ID hash separates training from evaluation. Rare actions have very few examples, so their reliability is still uncertain.</p>
+          </li>
+          <li>
+            <h4>Combine the action, blocker, and price data</h4>
+            <p>If a customer asks “How much for two months?”, the action model flags a price question. The price book can show the ₹5,499 screenshot example and remind the rep to confirm checkout. If the customer still objects, the blocker check considers what the rep already explained and suggests a different follow-up.</p>
+            <p class="chapter-tech">The model artifact contains action weights, thresholds, and the call audit. The blocker check uses recent turns and local rules. The playbook supplies English wording. The price book supplies sourced figures; no language model writes the coaching line.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+<section class="appendix" aria-labelledby="data-title">
+  <div class="appendix-heading"><p class="eyebrow">DATA AND PERFORMANCE</p><h2 id="data-title">What stays local</h2></div>
+  <div class="ledger">
+    <div><h3>Historical data</h3><p>Redacted JSON and CSV carry call IDs, timestamps, speakers, transcripts, and historical outcomes.</p></div>
+    <div><h3>Labels and model</h3><p>Local <code>.coach/labels.json</code> stores line-level action labels. <code>.coach/model.json</code> holds action weights, thresholds, and evaluation. Blocker diagnosis stays rule-based and is included in the call audit.</p></div>
+    <div><h3>Offer data</h3><p>Local price-book and checkout JSON hold duration, totals, fee scope, source, and verification date.</p></div>
+    <div><h3>Session and uploads</h3><p>Session context lives in memory. Uploaded recordings are temporary and deleted after processing. Session exports carry prompt actions and timing.</p></div>
+    <div><h3>Low latency</h3><p>Stream partial text, use local role rules where clear, and score with an in-memory classifier. Measure paced text-to-card separately from speech-end-to-card.</p></div>
+  </div>
+</section>
+    <section class="appendix stack-appendix" aria-labelledby="tech-stack">
+      <div class="appendix-heading">
+        <h2 id="tech-stack">Tech stack and glossary</h2>
+        <p>What each part does and why the coach uses it.</p>
+      </div>
+      <div class="stack-groups">
+        <div class="stack-group">
+          <h3>Audio and transcription</h3>
+          <dl>
+            <dt>Python audio bridge, PyAV, and NumPy</dt>
+            <dd>The bridge is a small Python program that prepares audio for transcription. PyAV opens a recording and extracts its audio. NumPy helps turn those samples into bytes the bridge can send. The bundled compiled audio libraries target Python 3.14, so the server must use a matching Python interpreter.</dd>
+            <dt>PCM, sample rate, and audio frames</dt>
+            <dd>Pulse-code modulation (PCM) represents sound as numbers. The bridge sends one channel sampled 16,000 times per second, using 16 bits per sample. It sends 480 samples every 30 milliseconds so transcription can start while audio is still arriving.</dd>
+            <dt>WebSocket and the <code>websockets</code> library</dt>
+            <dd>A WebSocket is a connection that stays open and carries messages in both directions. The bridge sends audio to Deepgram and receives transcript updates over the same connection as the call unfolds.</dd>
+            <dt>Deepgram Nova-3, partial text, and diarization</dt>
+            <dd>Nova-3 turns speech into text. It returns partial text while someone speaks and final text when a segment is complete. Diarization assigns speaker IDs to the words so the app can group them into turns, or stretches of speech from one speaker.</dd>
+          </dl>
+        </div>
+        <div class="stack-group">
+          <h3>Understanding the call</h3>
+          <dl>
+            <dt>Speaker IDs, role rules, Groq, and Gemini</dt>
+            <dd>A speaker ID tells us which voice spoke. A role tells us whether that voice belongs to the rep or the customer. The app uses clues like the rep’s introduction first. When the roles are unclear, the selected Groq or Gemini service can help using transcript text and speaker IDs.</dd>
+            <dt>Action model and blocker rules</dt>
+            <dd>The action model uses logistic regression to score 11 possible kinds of reply from conversation clues. Separate blocker rules estimate whether the unresolved issue is affordability, the total, payment timing, plan fit, or value. They also check what the rep recently said. The action model is trained; the blocker rules are not a learned model yet.</dd>
+            <dt>Roman Hindi and transliteration</dt>
+            <dd>Transliteration writes the same Hindi words in Roman letters, such as “नमस्ते” as “namaste.” The app uses this to make the transcript easier to read and to help the model recognize Hindi written in different scripts.</dd>
+            <dt>Playbook and price book</dt>
+            <dd>The playbook turns an action and blocker into an English sentence the rep can say. The price book supplies figures, plan durations, and sources. The coach uses confirmed prices when available and labels screenshot values as examples that need checkout confirmation.</dd>
+          </dl>
+        </div>
+        <div class="stack-group">
+          <h3>Training and evaluation</h3>
+          <dl>
+            <dt>Labels, features, and weights</dt>
+            <dd>An action label is the kind of reply a training example should suggest. Features are clues the model can measure, such as words, timing, and earlier turns. Weights are numbers it learns to decide how much each clue affects an action score. Blocker tags are currently assigned by rules and are not part of this model’s training labels.</dd>
+            <dt>Held-out customers</dt>
+            <dd>Some customers’ calls are set aside for evaluation. Keeping each customer in just one group checks how well the model matches action labels on calls from people it hasn’t seen during training.</dd>
+            <dt>Historical reply analysis</dt>
+            <dd>A separate Python analysis compares how reps answered similar questions in calls tied to a purchase and calls without one, then records the next customer response. For price questions, concrete figures appeared at similar rates in both groups. These observations help us inspect candidate replies; they do not show that a reply caused a purchase.</dd>
+          </dl>
+        </div>
+        <div class="stack-group">
+          <h3>Server, screen, and timing</h3>
+          <dl>
+            <dt>Local Python HTTP server</dt>
+            <dd>HTTP is how the browser requests a page or sends an upload. The local server manages calls, runs the coach, and keeps recent conversation state in memory so each new turn can use it immediately.</dd>
+            <dt>Server-Sent Events (SSE) and EventSource</dt>
+            <dd>SSE lets the server push updates to the browser over one open HTTP connection. EventSource is the browser feature that reads those updates. The transcript and suggestion cards can appear as soon as the server has them.</dd>
+            <dt>HTML, CSS, and JavaScript</dt>
+            <dd>HTML lays out the rep’s workspace, CSS controls how it looks, and JavaScript updates the transcript and suggestions as events arrive.</dd>
+            <dt>Latency, replay timing, and p95</dt>
+            <dd>Latency means waiting time. We can measure the server’s decision time or the full wait from the end of speech to a visible suggestion. Transcript replay measures from a text turn instead. The 95th percentile (p95) shows the time within which about 95% of measured suggestions appeared.</dd>
+          </dl>
+        </div>
+        <div class="stack-group">
+          <h3>Files and configuration</h3>
+          <dl>
+            <dt>JSON, CSV, and <code>.env</code></dt>
+            <dd>JSON stores structured data such as historical calls, pricing, labels, the trained model, and exported session logs. CSV is a table format also used for the historical data. The local <code>.env</code> file supplies provider keys to the server so the browser doesn’t need them.</dd>
+            <dt>Recording replay and phone adapter</dt>
+            <dd>A recording can run at the original call pace to exercise the streaming path. Connecting a live phone call requires an adapter that feeds its audio into the Python bridge.</dd>
+            <dt>Matching Python and audio packages</dt>
+            <dd>PyAV and NumPy include compiled files that work with specific Python versions. This workspace’s audio packages target Python 3.14. Starting the server with Python 3.12 made NumPy fail to load, which the app initially reported as a generic recording decode error.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <footer class="next-page"><a href="../dashboard/index.html"><small>Continue to</small><strong>Internal dashboard</strong></a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6eb">
+  <meta name="description" content="See what the company tracks, how it finds a failure, and how it verifies the fix.">
+  <title>Internal dashboard · Raaz MD Call Coach</title>
+  <link rel="icon" href="../art/icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../walkthrough.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead"><div class="shell masthead-inner">
+    <a class="brand" aria-label="Raaz MD Call Coach" href="../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong>Raaz MD</strong><small>Call Coach</small></span></a>
+    <nav aria-label="Project pages"><a href="../index.html">Brainstorm</a><a href="../user-flow/index.html">User flow</a><a href="../architecture/index.html">System architecture</a><a href="../dashboard/index.html" aria-current="page">Internal dashboard</a></nav>
+  </div></header>
+  <main id="main" class="shell">
+    <header class="intro">
+      <h1>From alert to recovery</h1>
+      <p>See what the company tracks, how it finds a failure, and how it verifies the fix.</p>
+      <div class="mode-switch" role="group" aria-label="Choose workflow"><button type="button" data-group="0" aria-pressed="true">Transcript stops updating</button><button type="button" data-group="1" aria-pressed="false">Wrong or missing suggestions</button><button type="button" data-group="2" aria-pressed="false">Suggestions arrive late</button></div>
+    </header>
+
+    <section id="walkthrough" class="walkthrough" aria-label="Internal dashboard interactive walkthrough">
+      <div class="exhibit" id="exhibit" data-kind="ops" data-key="healthy">
+        <div class="scenic-area" aria-hidden="true">
+          <p class="scene-note">Incident simulation</p>
+          <div class="scene-field">
+            <div class="actor" id="actor"><img id="actor-image" src="../art/reviewer.webp" alt="" width="570" height="440" fetchpriority="high" decoding="async">
+              <span class="typing-feedback"><i></i><i></i><i></i></span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="moving-packet"></span></div>
+            <div class="paper"><span id="paper-kicker">Input</span><strong id="payload">Incoming audio frames</strong><div class="waveform"><i style="--value:34%"></i><i style="--value:59%"></i><i style="--value:35%"></i><i style="--value:77%"></i><i style="--value:54%"></i><i style="--value:94%"></i><i style="--value:60%"></i><i style="--value:48%"></i><i style="--value:82%"></i><i style="--value:43%"></i><i style="--value:72%"></i><i style="--value:53%"></i></div></div>
+            <div class="machine"><div class="screen"><strong id="machine-text">Transcript activity</strong><div class="screen-lines"><i></i><i></i><i></i></div></div><div class="console-lights"><i></i><i></i></div></div>
+            <div class="result-box">
+              <strong id="outcome">Updates arriving</strong>
+              <div class="weight-chart" id="weight-chart"><div class="weight-row"><span>Acknowledge affordability</span><i style="--weight:85%"></i></div><div class="weight-row"><span>Offer alternative</span><i style="--weight:37%"></i></div><div class="weight-row"><span>Stay quiet</span><i style="--weight:23%"></i></div></div>
+              <div class="status-chart" id="status-chart"><i style="--value:34%"></i><i style="--value:59%"></i><i style="--value:35%"></i><i style="--value:77%"></i><i style="--value:54%"></i><i style="--value:94%"></i><i style="--value:60%"></i><i style="--value:48%"></i><i style="--value:82%"></i><i style="--value:43%"></i><i style="--value:72%"></i><i style="--value:53%"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-bar">
+          <button type="button" id="play" class="play" aria-label="Play sequence"><span aria-hidden="true" id="play-symbol">▶</span></button>
+          <div class="steps" id="steps" role="group" aria-label="Jump to a step"><button type="button" data-step="0" aria-current="step">Normal activity</button><button type="button" data-step="1">Spot a freeze</button><button type="button" data-step="2">Trace the audio</button><button type="button" data-step="3">Check the fix</button></div>
+          <span id="counter" class="counter">01 / 04</span>
+        </div>
+      </div>
+      <div class="stage-context" id="stage-context" aria-live="polite" aria-atomic="true">
+        <dl class="specs">
+          <div><dt>Input</dt><dd id="input-detail">Transcript updates</dd></div>
+          <div><dt id="process-label">Process</dt><dd id="process-detail">Session monitor</dd></div>
+          <div><dt>Output</dt><dd id="output-detail">Normal updates</dd></div>
+        </dl>
+        <article class="detail">
+          <div><span id="detail-number" class="eyebrow">STEP 01</span><h2 id="detail-heading">See what normal looks like</h2></div>
+          <div><p id="detail-copy">On a healthy call, new words appear while people talk and useful suggestions reach the rep in time to respond.</p><p id="detail-tech">Track active calls, time since the last transcript update, time from speech to suggestion, and the number of suggestions shown.</p></div>
+        </article>
+      </div>
+      <p class="interaction-note">Status and thresholds are simulated</p>
+      <script type="application/json" id="walkthrough-data">
+{
+  "groups": [
+    {
+      "label": "Transcript stops updating",
+      "kind": "ops",
+      "art": "reviewer",
+      "steps": [
+        {
+          "key": "healthy",
+          "short": "Normal activity",
+          "payload": "Incoming audio frames",
+          "machine": "Transcript activity",
+          "outcome": "Updates arriving",
+          "specs": [
+            "Transcript updates",
+            "Session monitor",
+            "Normal updates"
+          ],
+          "heading": "See what normal looks like",
+          "detail": "On a healthy call, new words appear while people talk and useful suggestions reach the rep in time to respond.",
+          "tech": "Track active calls, time since the last transcript update, time from speech to suggestion, and the number of suggestions shown."
+        },
+        {
+          "key": "alert",
+          "short": "Spot a freeze",
+          "payload": "Audio still arriving",
+          "machine": "Transcript activity",
+          "outcome": "28 s without text",
+          "specs": [
+            "Last transcript update",
+            "20 s stall rule during speech",
+            "Critical alert"
+          ],
+          "heading": "Alert when words stop appearing",
+          "detail": "If someone keeps talking for 20 seconds and no new words appear, notify the person on call. In this example, the gap is 28 seconds.",
+          "tech": "Apply the 20-second rule only during detected speech. Compare the last transcript timestamp with ongoing speech for the same session."
+        },
+        {
+          "key": "diagnose",
+          "short": "Trace the audio",
+          "payload": "Session ID",
+          "machine": "Trace the last good event",
+          "outcome": "Transcript stream stalled",
+          "specs": [
+            "Audio → provider → session → browser",
+            "Compare event timestamps",
+            "Isolate the first missing event"
+          ],
+          "heading": "Find where the updates stopped",
+          "detail": "Follow one call from its audio input to Deepgram, then to the server and the browser. The first place where updates go missing tells you where to look.",
+          "tech": "Use the same session ID to compare timestamps for audio frames, Deepgram results, server transcript events, and browser events. If the server has text but the browser does not, inspect the browser event connection."
+        },
+        {
+          "key": "recover",
+          "short": "Check the fix",
+          "payload": "Replay a known call",
+          "machine": "Transcript activity",
+          "outcome": "Text and cue restored",
+          "specs": [
+            "Known test turn",
+            "Replay end to end",
+            "Transcript and cue visible"
+          ],
+          "heading": "Restart and confirm it works",
+          "detail": "Restart the affected audio session. If the rep needs to keep going, switch to the manual workflow. Replay a known call and close the incident when new words and the expected suggestion appear on screen.",
+          "tech": "Use a replay with a known trigger to verify audio, transcription, suggestion generation, and browser delivery."
+        }
+      ]
+    },
+    {
+      "label": "Wrong or missing suggestions",
+      "kind": "ops",
+      "art": "reviewer",
+      "steps": [
+        {
+          "key": "watch",
+          "short": "Review calls",
+          "payload": "Sampled call turns",
+          "machine": "Cue quality review",
+          "outcome": "4% false cues",
+          "specs": [
+            "Cues and quiet turns",
+            "Human audit",
+            "Quality baseline"
+          ],
+          "heading": "Check the suggestions against the call",
+          "detail": "Listen to a sample of calls. Check the suggestions the rep saw, and look for moments when the rep should have received one.",
+          "tech": "Use the exported prompt log and reviewer labels. Count wrong suggestions, missed suggestions, and replies that differ from the playbook."
+        },
+        {
+          "key": "quality-alert",
+          "short": "Flag wrong replies",
+          "payload": "50 reviewed cues",
+          "machine": "False-cue rate",
+          "outcome": "16% false cues",
+          "specs": [
+            "8 false cues out of 50",
+            "10% threshold after 30 reviews",
+            "Quality incident"
+          ],
+          "heading": "Open a review when too many are wrong",
+          "detail": "Once you’ve reviewed at least 30 suggestions, open an incident if more than 10% are wrong. In this example, 8 out of 50 were wrong, or 16%.",
+          "tech": "Calculate the wrong suggestion rate by dividing the number of wrong suggestions by the number reviewed. Track missed suggestions separately using customer turns that should have triggered one."
+        },
+        {
+          "key": "classify",
+          "short": "Find the cause",
+          "payload": "Misattributed turn",
+          "machine": "Review trigger and timing",
+          "outcome": "Speaker assignment issue",
+          "specs": [
+            "Original call turn",
+            "Review speaker, intent, and timing",
+            "Issue assigned"
+          ],
+          "heading": "Find why the suggestion was wrong",
+          "detail": "Compare the suggestion with what the customer actually said. Check whether the words were misheard, the speakers were mixed up, the suggestion arrived too late, or the coach picked the wrong action.",
+          "tech": "Check the original audio, transcript and speaker labels, chosen action, and the time the rep started speaking. For pricing, compare the wording with the verified offer."
+        },
+        {
+          "key": "validate",
+          "short": "Check the fix",
+          "payload": "Replay and fresh sample",
+          "machine": "False-cue rate",
+          "outcome": "Rate within threshold",
+          "specs": [
+            "Known failure and fresh calls",
+            "Compare false and missed cues",
+            "Evidence to clear the incident"
+          ],
+          "heading": "Retest old and fresh calls",
+          "detail": "Fix the cause, replay the calls that exposed it, then check a fresh set. Close the incident once you’ve checked that the fix improves the affected suggestions and they arrive in time.",
+          "tech": "Compare wrong and missed suggestions by action, and check the time the card appeared against the start of the rep’s reply."
+        }
+      ]
+    },
+    {
+      "label": "Suggestions arrive late",
+      "kind": "ops",
+      "art": "reviewer",
+      "steps": [
+        {
+          "key": "slow-baseline",
+          "short": "Check normal timing",
+          "payload": "Timed cues",
+          "machine": "Audio-to-card delay",
+          "outcome": "820 ms p95",
+          "specs": [
+            "Timed sample",
+            "Speech end to visible card",
+            "Timing baseline"
+          ],
+          "heading": "Measure how long a suggestion takes",
+          "detail": "Start the clock when the customer finishes speaking. Stop it when the suggestion shows up. Check whether the rep had already started replying.",
+          "tech": "Use records with valid speech-end and browser render timestamps. Use the rep start timestamp to measure whether the card arrived before the reply."
+        },
+        {
+          "key": "slow-alert",
+          "short": "Flag slow replies",
+          "payload": "Cues still arriving",
+          "machine": "Audio-to-card delay",
+          "outcome": "1,680 ms p95",
+          "specs": [
+            "Speech-end and render timestamps",
+            "1.5 s p95 limit for five minutes",
+            "Latency alert"
+          ],
+          "heading": "Alert when suggestions stay slow",
+          "detail": "Raise an alert if more than about 1 in 20 suggestions take longer than 1.5 seconds and that pattern continues for five minutes. In this example, the dashboard shows 1.68 seconds at the 95th percentile.",
+          "tech": "Use the 95th percentile (p95) from speech end to the visible card. This is the time within which about 95% of measured suggestions appear."
+        },
+        {
+          "key": "slow-trace",
+          "short": "Trace the delay",
+          "payload": "Trace one cue",
+          "machine": "Measure each stage",
+          "outcome": "Locate the slow hop",
+          "specs": [
+            "Transcript, decision and render time",
+            "Compare timing at each boundary",
+            "Isolated bottleneck"
+          ],
+          "heading": "Find which step is slow",
+          "detail": "Break the wait into three parts: getting the words, choosing the reply, and putting the card on screen. Check the part that took longest.",
+          "tech": "Compare speech end to transcript arrival, server decision time, and event dispatch to browser render. These measurements help locate a slow transcription stream, coach decision, or browser update."
+        },
+        {
+          "key": "slow-close",
+          "short": "Check the fix",
+          "payload": "Replay and new cues",
+          "machine": "Audio-to-card delay",
+          "outcome": "940 ms p95",
+          "specs": [
+            "Known turn and fresh events",
+            "Confirm cues beat rep replies",
+            "Timing back within limit"
+          ],
+          "heading": "Confirm suggestions are fast again",
+          "detail": "Replay a known call to check that the suggestion appears before the rep replies. Then confirm that new calls are back within the timing limit before closing the incident.",
+          "tech": "Verify with fresh timing records that speech-end-to-card p95 is back below 1.5 seconds and check the share of cards shown before rep speech."
+        }
+      ]
+    }
+  ],
+  "initialGroup": 0,
+  "initialStep": 0
+}
+      </script>
+    </section>
+    <section class="chapter-index" aria-labelledby="chapter-title">
+      <h2 id="chapter-title">Incident playbooks</h2>
+      <div class="all-group">
+        <h3>Transcript stops updating</h3>
+        <ol>
+          <li>
+            <h4>See what normal looks like</h4>
+            <p>On a healthy call, new words appear while people talk and useful suggestions reach the rep in time to respond.</p>
+            <p class="chapter-tech">Track active calls, time since the last transcript update, time from speech to suggestion, and the number of suggestions shown.</p>
+          </li>
+          <li>
+            <h4>Alert when words stop appearing</h4>
+            <p>If someone keeps talking for 20 seconds and no new words appear, notify the person on call. In this example, the gap is 28 seconds.</p>
+            <p class="chapter-tech">Apply the 20-second rule only during detected speech. Compare the last transcript timestamp with ongoing speech for the same session.</p>
+          </li>
+          <li>
+            <h4>Find where the updates stopped</h4>
+            <p>Follow one call from its audio input to Deepgram, then to the server and the browser. The first place where updates go missing tells you where to look.</p>
+            <p class="chapter-tech">Use the same session ID to compare timestamps for audio frames, Deepgram results, server transcript events, and browser events. If the server has text but the browser does not, inspect the browser event connection.</p>
+          </li>
+          <li>
+            <h4>Restart and confirm it works</h4>
+            <p>Restart the affected audio session. If the rep needs to keep going, switch to the manual workflow. Replay a known call and close the incident when new words and the expected suggestion appear on screen.</p>
+            <p class="chapter-tech">Use a replay with a known trigger to verify audio, transcription, suggestion generation, and browser delivery.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="all-group">
+        <h3>Wrong or missing suggestions</h3>
+        <ol>
+          <li>
+            <h4>Check the suggestions against the call</h4>
+            <p>Listen to a sample of calls. Check the suggestions the rep saw, and look for moments when the rep should have received one.</p>
+            <p class="chapter-tech">Use the exported prompt log and reviewer labels. Count wrong suggestions, missed suggestions, and replies that differ from the playbook.</p>
+          </li>
+          <li>
+            <h4>Open a review when too many are wrong</h4>
+            <p>Once you’ve reviewed at least 30 suggestions, open an incident if more than 10% are wrong. In this example, 8 out of 50 were wrong, or 16%.</p>
+            <p class="chapter-tech">Calculate the wrong suggestion rate by dividing the number of wrong suggestions by the number reviewed. Track missed suggestions separately using customer turns that should have triggered one.</p>
+          </li>
+          <li>
+            <h4>Find why the suggestion was wrong</h4>
+            <p>Compare the suggestion with what the customer actually said. Check whether the words were misheard, the speakers were mixed up, the suggestion arrived too late, or the coach picked the wrong action.</p>
+            <p class="chapter-tech">Check the original audio, transcript and speaker labels, chosen action, and the time the rep started speaking. For pricing, compare the wording with the verified offer.</p>
+          </li>
+          <li>
+            <h4>Retest old and fresh calls</h4>
+            <p>Fix the cause, replay the calls that exposed it, then check a fresh set. Close the incident once you’ve checked that the fix improves the affected suggestions and they arrive in time.</p>
+            <p class="chapter-tech">Compare wrong and missed suggestions by action, and check the time the card appeared against the start of the rep’s reply.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="all-group">
+        <h3>Suggestions arrive late</h3>
+        <ol>
+          <li>
+            <h4>Measure how long a suggestion takes</h4>
+            <p>Start the clock when the customer finishes speaking. Stop it when the suggestion shows up. Check whether the rep had already started replying.</p>
+            <p class="chapter-tech">Use records with valid speech-end and browser render timestamps. Use the rep start timestamp to measure whether the card arrived before the reply.</p>
+          </li>
+          <li>
+            <h4>Alert when suggestions stay slow</h4>
+            <p>Raise an alert if more than about 1 in 20 suggestions take longer than 1.5 seconds and that pattern continues for five minutes. In this example, the dashboard shows 1.68 seconds at the 95th percentile.</p>
+            <p class="chapter-tech">Use the 95th percentile (p95) from speech end to the visible card. This is the time within which about 95% of measured suggestions appear.</p>
+          </li>
+          <li>
+            <h4>Find which step is slow</h4>
+            <p>Break the wait into three parts: getting the words, choosing the reply, and putting the card on screen. Check the part that took longest.</p>
+            <p class="chapter-tech">Compare speech end to transcript arrival, server decision time, and event dispatch to browser render. These measurements help locate a slow transcription stream, coach decision, or browser update.</p>
+          </li>
+          <li>
+            <h4>Confirm suggestions are fast again</h4>
+            <p>Replay a known call to check that the suggestion appears before the rep replies. Then confirm that new calls are back within the timing limit before closing the incident.</p>
+            <p class="chapter-tech">Verify with fresh timing records that speech-end-to-card p95 is back below 1.5 seconds and check the share of cards shown before rep speech.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+<section class="appendix" aria-labelledby="monitor-title">
+  <div class="appendix-heading"><p class="eyebrow">PROPOSED LIVE MONITORING</p><h2 id="monitor-title">What the team tracks</h2></div>
+  <div class="ledger">
+    <div><h3>Availability</h3><p>Active audio sessions and time since the last audio frame, transcript update, and browser event. Alert on a 20-second transcript gap during detected speech.</p></div>
+    <div><h3>Speed</h3><p>p95 speech-end-to-card and share of timed cues shown before the rep responds. Alert if p95 exceeds 1.5 seconds for five minutes.</p></div>
+    <div><h3>Quality</h3><p>Cue volume, timely cues, false cues among reviewed suggestions, and missed cues among sampled eligible turns. Review when false cues exceed 10% of at least 30 audited suggestions.</p></div>
+    <div><h3>Incident record</h3><p>Record the session, first failure time, affected hop, assigned owner, review labels when relevant, and the replay that verifies recovery.</p></div>
+    <div><h3>Available evidence</h3><p>The prototype has per-session prompt timing exports and a saved offline report. Live aggregation, thresholds, and paging are proposed for the pilot.</p></div>
+  </div>
+</section>
+    <footer class="next-page"><a href="../index.html"><small>Back to</small><strong>Brainstorm</strong></a></footer>
+  </main>
+</body>
+</html>

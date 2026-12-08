@@ -1,0 +1,122 @@
+[
+  {
+    "pair_id": "P0018",
+    "call_no": 2,
+    "line_no": 186,
+    "current_line_at_sec": 336.5,
+    "draft_action": "checkout_next_step",
+    "reason": "The customer asks for the link again and the rep confirms they are discussing payment. Help with checkout and confirm the payment method."
+  },
+  {
+    "pair_id": "P0036",
+    "call_no": 1,
+    "line_no": 65,
+    "current_line_at_sec": 244.9,
+    "draft_action": "checkout_next_step",
+    "reason": "In response to the rep offering to share checkout for one month, the customer asks them to send it. Use the official checkout and confirm the total."
+  },
+  {
+    "pair_id": "P0031",
+    "call_no": 1,
+    "line_no": 132,
+    "current_line_at_sec": 524.0,
+    "draft_action": "clarify_total_price",
+    "reason": "The customer is discussing paying some now and the balance at delivery. Clarify when each amount is due."
+  },
+  {
+    "pair_id": "P0019",
+    "call_no": 1,
+    "line_no": 109,
+    "current_line_at_sec": 545.9,
+    "draft_action": "clarify_total_price",
+    "reason": "The customer asks for the two-month total after a discount. Check the applied checkout discount and quote the full total."
+  },
+  {
+    "pair_id": "P0093",
+    "call_no": 1,
+    "line_no": 191,
+    "current_line_at_sec": 939.1,
+    "draft_action": "clarify_total_price",
+    "reason": "The customer names the three-month duration. Answer for that duration before presenting other options."
+  },
+  {
+    "pair_id": "P0105",
+    "call_no": 2,
+    "line_no": 268,
+    "current_line_at_sec": 644.6,
+    "draft_action": "acknowledge_affordability",
+    "reason": "The customer says the current plan costs too much compared with a previous plan. Clarify the earlier plan scope before discussing the new total."
+  },
+  {
+    "pair_id": "P0075",
+    "call_no": 1,
+    "line_no": 52,
+    "current_line_at_sec": 122.1,
+    "draft_action": "clarify_total_price",
+    "reason": "The customer asks how much the option will cost."
+  },
+  {
+    "pair_id": "P0059",
+    "call_no": 1,
+    "line_no": 40,
+    "current_line_at_sec": 137.5,
+    "draft_action": "acknowledge_affordability",
+    "reason": "The customer says the option sounds expensive and they cannot buy right now. Acknowledge this without pressure."
+  },
+  {
+    "pair_id": "P0339",
+    "call_no": 1,
+    "line_no": 71,
+    "current_line_at_sec": 406.2,
+    "draft_action": "acknowledge_affordability",
+    "reason": "The customer says they cannot afford the amount right now."
+  },
+  {
+    "pair_id": "P0421",
+    "call_no": 2,
+    "line_no": 141,
+    "current_line_at_sec": 301.6,
+    "draft_action": "acknowledge_customer_callback",
+    "reason": "The customer says they will call the rep. Acknowledge their choice and leave the next contact to them."
+  },
+  {
+    "pair_id": "P0123",
+    "call_no": 1,
+    "line_no": 10,
+    "current_line_at_sec": 42.8,
+    "draft_action": "respect_decline",
+    "reason": "The customer declines the service and asks the rep to stop calling."
+  },
+  {
+    "pair_id": "P0424",
+    "call_no": 1,
+    "line_no": 23,
+    "current_line_at_sec": 267.2,
+    "draft_action": "stay_quiet",
+    "reason": "The rep has confirmed the callback window that the customer requested."
+  },
+  {
+    "pair_id": "P0074",
+    "call_no": 3,
+    "line_no": 28,
+    "current_line_at_sec": 62.0,
+    "draft_action": "compare_offers",
+    "reason": "The customer compares the price of an item elsewhere with a Raaz price. Clarify what each price covers without assuming clinical equivalence."
+  },
+  {
+    "pair_id": "P0408",
+    "call_no": 1,
+    "line_no": 70,
+    "current_line_at_sec": 281.5,
+    "draft_action": "explain_plan_value",
+    "reason": "The customer asks what is included in the option just discussed."
+  },
+  {
+    "pair_id": "P0122",
+    "call_no": 2,
+    "line_no": 142,
+    "current_line_at_sec": 274.9,
+    "draft_action": "offer_alternative",
+    "reason": "The customer rejects the two-month option and expresses a preferred duration. Confirm available plan options without making medical recommendations."
+  }
+]

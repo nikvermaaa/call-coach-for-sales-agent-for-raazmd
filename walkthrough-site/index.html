@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6eb">
+  <meta name="description" content="How we approached the problem, chose what to build, and decided how to test it.">
+  <title>Brainstorm · Raaz MD Call Coach</title>
+  <link rel="icon" href="./art/icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./walkthrough.js" defer></script>
+</head>
+<body data-page="brainstorm">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead"><div class="shell masthead-inner">
+    <a class="brand" aria-label="Raaz MD Call Coach" href="./index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong>Raaz MD</strong><small>Call Coach</small></span></a>
+    <nav aria-label="Project pages"><a href="./index.html" aria-current="page">Brainstorm</a><a href="./user-flow/index.html">User flow</a><a href="./architecture/index.html">System architecture</a><a href="./dashboard/index.html">Internal dashboard</a></nav>
+  </div></header>
+  <main id="main" class="shell">
+    <header class="intro">
+      <h1>Choose the moments worth coaching</h1>
+      <p>How we approached the problem, chose what to build, and decided how to test it.</p>
+
+    </header>
+
+    <section id="walkthrough" class="walkthrough" aria-label="Brainstorm interactive walkthrough">
+      <div class="exhibit" id="exhibit" data-kind="board" data-key="problem">
+        <div class="scenic-area" aria-hidden="true">
+          <p class="scene-note">Illustrative example</p>
+          <div class="scene-field">
+            <div class="actor" id="actor"><img id="actor-image" src="./art/planning.webp" alt="" width="570" height="440" fetchpriority="high" decoding="async">
+              <span class="typing-feedback"><i></i><i></i><i></i></span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="moving-packet"></span></div>
+            <div class="paper"><span id="paper-kicker">Input</span><strong id="payload">Past sales calls</strong><div class="waveform"><i style="--value:34%"></i><i style="--value:59%"></i><i style="--value:35%"></i><i style="--value:77%"></i><i style="--value:54%"></i><i style="--value:94%"></i><i style="--value:60%"></i><i style="--value:48%"></i><i style="--value:82%"></i><i style="--value:43%"></i><i style="--value:72%"></i><i style="--value:53%"></i></div></div>
+            <div class="machine"><div class="screen"><strong id="machine-text">Compare call outcomes</strong><div class="screen-lines"><i></i><i></i><i></i></div></div><div class="console-lights"><i></i><i></i></div></div>
+            <div class="result-box">
+              <strong id="outcome">What helps the rep respond?</strong>
+              <div class="weight-chart" id="weight-chart"><div class="weight-row"><span>Acknowledge affordability</span><i style="--weight:85%"></i></div><div class="weight-row"><span>Offer alternative</span><i style="--weight:37%"></i></div><div class="weight-row"><span>Stay quiet</span><i style="--weight:23%"></i></div></div>
+              <div class="status-chart" id="status-chart"><i style="--value:34%"></i><i style="--value:59%"></i><i style="--value:35%"></i><i style="--value:77%"></i><i style="--value:54%"></i><i style="--value:94%"></i><i style="--value:60%"></i><i style="--value:48%"></i><i style="--value:82%"></i><i style="--value:43%"></i><i style="--value:72%"></i><i style="--value:53%"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-bar">
+          <button type="button" id="play" class="play" aria-label="Play sequence"><span aria-hidden="true" id="play-symbol">▶</span></button>
+          <div class="steps" id="steps" role="group" aria-label="Jump to a step"><button type="button" data-step="0" aria-current="step">Define the problem</button><button type="button" data-step="1">Compare past calls</button><button type="button" data-step="2">Train the model</button><button type="button" data-step="3">Deliver it live</button></div>
+          <span id="counter" class="counter">01 / 04</span>
+        </div>
+      </div>
+      <div class="stage-context" id="stage-context" aria-live="polite" aria-atomic="true">
+        <dl class="specs">
+          <div><dt>Input</dt><dd id="input-detail">Calls with and without a purchase</dd></div>
+          <div><dt id="process-label">Process</dt><dd id="process-detail">Compare how the exchange unfolded</dd></div>
+          <div><dt>Output</dt><dd id="output-detail">A question to test</dd></div>
+        </dl>
+        <article class="detail">
+          <div><span id="detail-number" class="eyebrow">STEP 01</span><h2 id="detail-heading">Start with the difference in call outcomes</h2></div>
+          <div><p id="detail-copy">Some sales calls ended in a purchase, while others did not. We wanted to understand how the conversations unfolded in each group and what a rep could say when a customer hesitated. Our goal was to help the rep choose a useful response while the conversation was still happening.</p><p id="detail-tech" hidden></p></div>
+        </article>
+      </div>
+      <p class="interaction-note">Project approach</p>
+      <script type="application/json" id="walkthrough-data">{"groups": [{"label": "Approach", "kind": "board", "art": "planning", "steps": [{"key": "problem", "short": "Define the problem", "payload": "Past sales calls", "machine": "Compare call outcomes", "outcome": "What helps the rep respond?", "specs": ["Calls with and without a purchase", "Compare how the exchange unfolded", "A question to test"], "heading": "Start with the difference in call outcomes", "detail": "Some sales calls ended in a purchase, while others did not. We wanted to understand how the conversations unfolded in each group and what a rep could say when a customer hesitated. Our goal was to help the rep choose a useful response while the conversation was still happening.", "tech": ""}, {"key": "evidence", "short": "Compare past calls", "payload": "Customer concerns", "machine": "Compare the next replies", "outcome": "Patterns by purchase outcome", "specs": ["Customer concern and recent context", "Compare the rep’s next reply", "Response patterns to test"], "heading": "Look at what reps said next", "detail": "We reviewed what the customer and rep said before and after key moments, including pricing questions, affordability concerns, callback requests, requests to speak with a doctor, and signs of hesitation. We compared the replies that followed in calls with and without a purchase to see which responses showed up more often in each group.", "tech": ""}, {"key": "choice", "short": "Train the model", "payload": "Labeled call turns", "machine": "Train the next-action model", "outcome": "A suggested next action", "specs": ["Recent conversation and action label", "Learn patterns from labeled turns", "A suggested next action"], "heading": "Teach the model which action to suggest", "detail": "We used those patterns to decide which next actions to label in the historical calls. For example, a budget concern might call for acknowledging the price and offering to check a shorter option. We trained the model on those labeled turns so it could use the recent exchange to suggest an action when a similar moment came up.", "tech": ""}, {"key": "plan", "short": "Deliver it live", "payload": "Live call audio", "machine": "Transcribe and identify speakers", "outcome": "A cue before the rep replies", "specs": ["Streaming call audio", "Identify roles and score the recent exchange", "A timely, optional suggestion"], "heading": "Get the suggestion to the rep in time", "detail": "A suggestion is only useful if the rep sees it before they reply. We designed the live flow to transcribe speech as it comes in, identify who is speaking, and pass the recent exchange to the trained model. The coach can then show a short suggestion when it has a useful response and stay quiet when the rep is already answering.", "tech": ""}]}], "initialGroup": 0, "initialStep": 0}</script>
+    </section>
+    <section class="chapter-index" aria-labelledby="chapter-title">
+      <h2 id="chapter-title">How we decided what to build</h2>
+      <div class="all-group single-group">
+        <ol>
+          <li>
+            <h3>Start with the difference in call outcomes</h3>
+            <p>Some sales calls ended in a purchase, while others did not. We wanted to understand how the conversations unfolded in each group and what a rep could say when a customer hesitated. Our goal was to help the rep choose a useful response while the conversation was still happening.</p>
+          </li>
+          <li>
+            <h3>Look at what reps said next</h3>
+            <p>We reviewed what the customer and rep said before and after key moments, including pricing questions, affordability concerns, callback requests, requests to speak with a doctor, and signs of hesitation. We compared the replies that followed in calls with and without a purchase to see which responses showed up more often in each group.</p>
+          </li>
+          <li>
+            <h3>Teach the model which action to suggest</h3>
+            <p>We used those patterns to decide which next actions to label in the historical calls. For example, a budget concern might call for acknowledging the price and offering to check a shorter option. We trained the model on those labeled turns so it could use the recent exchange to suggest an action when a similar moment came up.</p>
+          </li>
+          <li>
+            <h3>Get the suggestion to the rep in time</h3>
+            <p>A suggestion is only useful if the rep sees it before they reply. We designed the live flow to transcribe speech as it comes in, identify who is speaking, and pass the recent exchange to the trained model. The coach can then show a short suggestion when it has a useful response and stay quiet when the rep is already answering.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="next-page"><a href="./user-flow/index.html"><small>Continue to</small><strong>User flow</strong></a></footer>
+  </main>
+</body>
+</html>

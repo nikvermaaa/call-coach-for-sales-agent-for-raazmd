@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1900" viewBox="0 0 1600 1900" role="img" aria-labelledby="title description">
+<title id="title">Raaz MD Call Coach workflow</title>
+<desc id="description">Two offline training paths feed a live pipeline that transcribes audio, identifies the speakers, chooses one of eleven coaching actions, checks the offer, and shows a suggestion only when needed.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#424242"/></marker></defs>
+<rect width="1600" height="1900" fill="#fff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="64" y="79" font-size="54" font-weight="700" fill="#151515">Raaz MD Call Coach</text>
+<text x="64" y="121" font-size="26" font-weight="400" fill="#444444">From historical calls to a suggestion on the rep’s screen</text>
+<text x="64" y="178" font-size="24" font-weight="700" fill="#151515">Offline training and call analysis</text>
+<path d="M64 191H1536" fill="none" stroke="#333333" stroke-width="1.4"/>
+<rect x="64" y="206" width="1472" height="98" rx="11" fill="#fff" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="85" y="241" font-size="23" font-weight="700" fill="#151515">Start with the historical calls</text>
+<text x="85" y="271" font-size="20" font-weight="400" fill="#444444">699 calls, 680 with transcripts. Compare 87 rep–customer pairs with a recorded purchase and 354 without one.</text>
+<path d="M800 304V320H408V342" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M800 320H1192V342" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="64" y="347" width="688" height="276" rx="11" fill="#f5f5f5" stroke="#a5a5a5" stroke-width="1.3"/>
+<rect x="848" y="347" width="688" height="276" rx="11" fill="#f5f5f5" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="85" y="383" font-size="26" font-weight="700" fill="#151515">Learn what the customer means</text>
+<text x="85" y="419" font-size="20" font-weight="400" fill="#444444">Label the expected action using phrase rules and review.</text>
+<text x="85" y="447" font-size="20" font-weight="400" fill="#444444">Use the current turn, recent dialogue, words, Roman Hindi,</text>
+<text x="85" y="475" font-size="20" font-weight="400" fill="#444444">timing, call type, and earlier calls as clues.</text>
+<text x="85" y="503" font-size="20" font-weight="400" fill="#444444">Train local logistic regression on 439 labeled turns.</text>
+<text x="85" y="531" font-size="20" font-weight="400" fill="#444444">Keep whole customers in one training or evaluation group.</text>
+<text x="85" y="559" font-size="20" font-weight="400" fill="#444444">It matched 114 of 115 held-out labels. Most were “stay</text>
+<text x="85" y="587" font-size="20" font-weight="400" fill="#444444">quiet,” so the result gives limited evidence on rare actions.</text>
+<text x="869" y="383" font-size="26" font-weight="700" fill="#151515">Learn how reps responded</text>
+<text x="869" y="419" font-size="20" font-weight="400" fill="#444444">Find the nearby rep reply after each customer concern.</text>
+<text x="869" y="447" font-size="20" font-weight="400" fill="#444444">Compare replies for customers with and without a purchase.</text>
+<text x="869" y="475" font-size="20" font-weight="400" fill="#444444">After a price question, reps gave a figure for 12 of 19</text>
+<text x="869" y="503" font-size="20" font-weight="400" fill="#444444">customers with a purchase and 12 of 25 without one.</text>
+<text x="869" y="531" font-size="20" font-weight="400" fill="#444444">Training customers determine the preferred reply patterns.</text>
+<text x="869" y="559" font-size="20" font-weight="400" fill="#444444">A purchase is recorded across calls for the rep–customer</text>
+<text x="869" y="587" font-size="20" font-weight="400" fill="#444444">pair. The comparison shows association with a purchase.</text>
+<path d="M408 623V640" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1192 623V640" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="64" y="646" width="1472" height="98" rx="11" fill="#fff" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="85" y="681" font-size="23" font-weight="700" fill="#151515">Load the results into the local Python server</text>
+<text x="85" y="711" font-size="20" font-weight="400" fill="#444444">The trained model scores possible actions. The call analysis guides how to answer. The price book supplies the facts.</text>
+<path d="M800 744V766" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="64" y="807" font-size="24" font-weight="700" fill="#151515">During a call or recorded replay</text>
+<path d="M64 820H1536" fill="none" stroke="#333333" stroke-width="1.4"/>
+<rect x="64" y="836" width="462" height="142" rx="11" fill="#fff" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="85" y="871" font-size="23" font-weight="700" fill="#151515">1. Capture audio</text>
+<text x="85" y="901" font-size="20" font-weight="400" fill="#444444">An uploaded recording goes through</text>
+<text x="85" y="929" font-size="20" font-weight="400" fill="#444444">PyAV and NumPy. A live phone call</text>
+<text x="85" y="957" font-size="20" font-weight="400" fill="#444444">needs an audio adapter.</text>
+<rect x="569" y="836" width="462" height="142" rx="11" fill="#fff" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="590" y="871" font-size="23" font-weight="700" fill="#151515">2. Stream the transcript</text>
+<text x="590" y="901" font-size="20" font-weight="400" fill="#444444">Send 30 ms chunks of 16 kHz, 16-bit</text>
+<text x="590" y="929" font-size="20" font-weight="400" fill="#444444">mono PCM over a WebSocket. Nova-3</text>
+<text x="590" y="957" font-size="20" font-weight="400" fill="#444444">returns interim and final text.</text>
+<rect x="1074" y="836" width="462" height="142" rx="11" fill="#fff" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="1095" y="871" font-size="23" font-weight="700" fill="#151515">3. Identify the speakers</text>
+<text x="1095" y="901" font-size="20" font-weight="400" fill="#444444">Deepgram gives each voice an ID.</text>
+<text x="1095" y="929" font-size="20" font-weight="400" fill="#444444">Local rules map IDs to roles. Groq or</text>
+<text x="1095" y="957" font-size="20" font-weight="400" fill="#444444">Gemini can help using transcript text.</text>
+<path d="M526 906H563" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1031 906H1068" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1305 978V1005" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="65" y="1003" font-size="18" font-weight="400" fill="#444444">Saved transcript replay starts with existing text, roles, and timestamps.</text>
+<rect x="64" y="1011" width="1472" height="96" rx="11" fill="#fff" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="85" y="1046" font-size="23" font-weight="700" fill="#151515">4. Read the customer turn</text>
+<text x="85" y="1076" font-size="20" font-weight="400" fill="#444444">A clear phrase can trigger a suggestion from interim text. Other turns are scored by the local model once the text is final.</text>
+<path d="M800 1107V1119H408V1137" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M800 1119H1192V1137" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="64" y="1142" width="688" height="142" rx="11" fill="#f5f5f5" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="85" y="1177" font-size="23" font-weight="700" fill="#151515">An action is clear enough</text>
+<text x="85" y="1207" font-size="20" font-weight="400" fill="#444444">A phrase rule matches, or the best model score is</text>
+<text x="85" y="1235" font-size="20" font-weight="400" fill="#444444">at least 0.48 and leads the runner-up by at least 0.10.</text>
+<text x="85" y="1263" font-size="20" font-weight="400" fill="#444444">Continue if the action calls for a suggestion.</text>
+<rect x="848" y="1142" width="688" height="142" rx="11" fill="#f5f5f5" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="869" y="1177" font-size="23" font-weight="700" fill="#151515">Stay quiet</text>
+<text x="869" y="1207" font-size="20" font-weight="400" fill="#444444">Continue transcribing. Keep the current card visible.</text>
+<text x="869" y="1235" font-size="20" font-weight="400" fill="#444444">If there is no card yet, the space stays empty.</text>
+<text x="869" y="1263" font-size="20" font-weight="400" fill="#444444">Unfamiliar topics can still be classified incorrectly.</text>
+<path d="M408 1284V1312" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="64" y="1318" width="462" height="157" rx="11" fill="#fff" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="85" y="1353" font-size="23" font-weight="700" fill="#151515">5. Choose the wording</text>
+<text x="85" y="1383" font-size="20" font-weight="400" fill="#444444">The English playbook suggests a line.</text>
+<text x="85" y="1411" font-size="20" font-weight="400" fill="#444444">The price book supplies sourced figures.</text>
+<text x="85" y="1439" font-size="20" font-weight="400" fill="#444444">Exact totals need verified fees. Compare</text>
+<text x="85" y="1467" font-size="20" font-weight="400" fill="#444444">offers of the same scope and duration.</text>
+<rect x="569" y="1318" width="462" height="157" rx="11" fill="#fff" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="590" y="1353" font-size="23" font-weight="700" fill="#151515">6. Check the timing</text>
+<text x="590" y="1383" font-size="20" font-weight="400" fill="#444444">Skip a new card while the rep is speaking</text>
+<text x="590" y="1411" font-size="20" font-weight="400" fill="#444444">or if the moment has passed. Skip</text>
+<text x="590" y="1439" font-size="20" font-weight="400" fill="#444444">identical suggestions within 12 seconds.</text>
+<rect x="1074" y="1318" width="462" height="157" rx="11" fill="#fff" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="1095" y="1353" font-size="23" font-weight="700" fill="#151515">7. Show the new card</text>
+<text x="1095" y="1383" font-size="20" font-weight="400" fill="#444444">The Python server pushes browser</text>
+<text x="1095" y="1411" font-size="20" font-weight="400" fill="#444444">updates using Server-Sent Events. A new</text>
+<text x="1095" y="1439" font-size="20" font-weight="400" fill="#444444">card replaces the previous one.</text>
+<path d="M526 1386H563" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M1031 1386H1068" fill="none" stroke="#424242" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="64" y="1531" font-size="24" font-weight="700" fill="#151515">The 11 actions the model can choose from</text>
+<path d="M64 1544H1536" fill="none" stroke="#333333" stroke-width="1.4"/>
+<rect x="64" y="1560" width="1472" height="180" rx="11" fill="#f5f5f5" stroke="#a5a5a5" stroke-width="1.3"/>
+<text x="86" y="1600" font-size="22" font-weight="400" fill="#151515">•  Stay quiet</text>
+<text x="86" y="1634" font-size="22" font-weight="400" fill="#151515">•  Clarify the total price</text>
+<text x="86" y="1668" font-size="22" font-weight="400" fill="#151515">•  Acknowledge a budget concern</text>
+<text x="86" y="1702" font-size="22" font-weight="400" fill="#151515">•  Compare offers</text>
+<text x="570" y="1600" font-size="22" font-weight="400" fill="#151515">•  Offer a callback</text>
+<text x="570" y="1634" font-size="22" font-weight="400" fill="#151515">•  Let the customer call back</text>
+<text x="570" y="1668" font-size="22" font-weight="400" fill="#151515">•  Respect a decline</text>
+<text x="570" y="1702" font-size="22" font-weight="400" fill="#151515">•  Hand off to a doctor</text>
+<text x="1062" y="1600" font-size="22" font-weight="400" fill="#151515">•  Explain what the plan includes</text>
+<text x="1062" y="1634" font-size="22" font-weight="400" fill="#151515">•  Check another option</text>
+<text x="1062" y="1668" font-size="22" font-weight="400" fill="#151515">•  Guide checkout</text>
+<path d="M548 1582V1718 M1040 1582V1718" fill="none" stroke="#c0c0c0" stroke-width="1"/>
+<path d="M64 1774H1536" fill="none" stroke="#333333" stroke-width="1.4"/>
+<text x="64" y="1810" font-size="21" font-weight="700" fill="#151515">What the team can review</text>
+<text x="64" y="1841" font-size="20" font-weight="400" fill="#444444">The browser shows Roman Hindi for readability and English for suggestions. Session logs record when cards appeared.</text>
+<text x="64" y="1869" font-size="20" font-weight="400" fill="#444444">The dashboard playbooks explain how to investigate stalled transcripts, wrong or missing suggestions, and delays.</text>
+</g></svg>

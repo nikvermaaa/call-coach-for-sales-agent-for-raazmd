@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12352c">
+  <title>Call Coach · Raaz MD</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">≋</span><div>Call Coach<small>Raaz MD</small></div></div>
+      <nav aria-label="Workspace">
+        <button data-view="replay" class="nav active" aria-current="page"><span aria-hidden="true">▷</span> Call replay</button>
+        <button data-view="live" class="nav"><span aria-hidden="true">∿</span> Audio input</button>
+        <button data-view="model" class="nav"><span aria-hidden="true">▤</span> Model &amp; data</button>
+        <button data-view="prices" class="nav"><span aria-hidden="true">₹</span> Price book</button>
+      </nav>
+    </aside>
+    <main>
+      <div id="error" role="alert" class="error" hidden></div>
+      <header class="headline">
+        <div><p class="eyebrow" id="section-label">WORKSPACE / REPLAY</p><h1 id="page-title">Call replay</h1>
+        <p class="lede" id="page-description">Replay how a call unfolded and see what the rep would be prompted to say.</p></div>
+      </header>
+
+      <section id="studio" aria-label="Call workspace">
+        <div class="panel setup" id="replay-setup">
+          <div class="selector">
+            <label for="call-filter">Find a call</label>
+            <input id="call-filter" type="search" placeholder="Search by pair ID or call type" autocomplete="off">
+          </div>
+          <div class="selector call-picker">
+            <label for="call-select">Selected call</label>
+            <select id="call-select" aria-label="Select a saved call"></select>
+          </div>
+        </div>
+        <div class="panel setup live-setup" id="live-setup" hidden>
+          <div class="selector"><label for="live-type">Call type</label>
+            <select id="live-type"><option value="rep_dialled">Rep dialed</option><option value="ai_handoff">AI handoff</option></select>
+          </div>
+          <div class="selector"><label for="live-number">Call number</label>
+            <input id="live-number" type="number" min="1" max="100" value="1">
+          </div>
+          <button id="start-live" class="button primary">Open audio session</button>
+          <button id="end-live" class="button light" disabled>End session</button>
+          <div id="connector" class="connector" hidden>
+            <div class="upload-controls">
+              <div class="selector"><label for="audio-file">Audio or MP4 recording with both speakers</label><input id="audio-file" type="file" accept="audio/*,video/mp4,.mp4,.wav,.m4a,.mp3,.flac,.ogg,.webm"></div>
+              <div class="selector"><label for="role-provider">Rep/client role detection</label>
+                <select id="role-provider"><option value="gemini">Gemini</option><option value="groq" selected>Groq</option><option value="rules">Phrase rules only</option></select>
+              </div>
+              <button id="send-audio" class="button primary">Transcribe and replay</button>
+            </div>
+            <p id="audio-role-help">Starting a new replay stops the previous recording. Nova-3 transcribes and separates the voices. A clear opening like “I'm from Raaz MD” labels the rep immediately; the selected role model reads ambiguous wording. Add API keys to the project .env file and restart the server. Audio goes to Deepgram; the role model receives transcript text. Provider quotas or billing may apply.</p>
+            <p id="audio-notice" role="status"></p>
+            <details><summary>Connect a live phone audio stream</summary>
+              <label for="connector-id">Audio session ID</label>
+              <div class="copy-row"><input id="connector-id" readonly><button id="copy" class="button light">Copy ID</button></div>
+              <p>Use the ID with an audio adapter that sends mono 16 kHz signed 16-bit PCM to the Nova-3 bridge. Setup steps are in the README.</p>
+            </details>
+          </div>
+          <p id="speaker-status" class="speaker-status" role="status" hidden></p>
+        </div>
+
+        <div class="workbench">
+          <section class="panel transcript-panel" aria-labelledby="transcript-title">
+            <header class="panel-head"><div><p class="eyebrow">CONVERSATION</p><h2 id="transcript-title">Transcript</h2></div><span id="progress-text" class="quiet-chip">Ready</span></header>
+            <div id="transcript" class="transcript" tabindex="0" aria-label="Conversation transcript">
+              <div class="empty" id="transcript-empty"><span class="empty-icon" aria-hidden="true">≋</span><h3>Ready when you are</h3><p>Play the selected call to reveal each turn in order.</p></div>
+            </div>
+            <div id="transport">
+              <div class="progress-track" role="progressbar" aria-label="Call progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-bar"></div></div>
+              <div class="transport-row">
+                <button id="play" class="button primary" disabled><span aria-hidden="true">▶</span> Play</button>
+                <button id="next" class="button light" disabled>Next turn</button>
+                <button id="reset" class="icon-button" title="Reset replay" aria-label="Reset replay" disabled>↺</button>
+                <span id="elapsed" class="elapsed">00:00</span>
+                <label class="sr-only" for="speed">Playback speed</label>
+                <select id="speed" title="Playback speed"><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+              </div>
+            </div>
+          </section>
+          <div class="right-stack">
+            <section class="panel coach-panel" aria-labelledby="coach-title">
+              <header class="panel-head"><div><p class="eyebrow">AGENT VIEW</p><h2 id="coach-title">Coach suggestion</h2></div><span class="quiet-chip" id="coach-status">Listening</span></header>
+              <div class="coach-body" id="coach-body" aria-live="polite">
+                <div class="empty coach-empty"><span class="empty-icon" aria-hidden="true">✧</span><h3>No suggestion yet</h3><p>A card appears when the rep has a useful next step.</p></div>
+              </div>
+              <div class="metrics"><div><span id="screen-metric">Text to card</span><strong id="screen-ms">—</strong></div><div><span>Decision time</span><strong id="decision-ms">—</strong></div></div>
+              <details id="label-section">
+                <summary>Label this turn</summary>
+                <div class="offer-options">
+                  <label for="label-action">What should the rep do?</label><select id="label-action"></select>
+                  <button id="save-label" class="button light" disabled>Save training label</button>
+                  <p id="label-notice" role="status">Pause on a customer or rep line to label it.</p>
+                </div>
+              </details>
+            </section>
+            <section class="panel context-panel">
+              <header class="panel-head"><div><p class="eyebrow">THIS SESSION</p><h2>Call context</h2></div></header>
+              <dl class="facts"><div><dt>Call type</dt><dd id="fact-type">—</dd></div><div><dt>Earlier calls with rep</dt><dd id="fact-prior">—</dd></div><div><dt>AI lines heard</dt><dd id="fact-ai">0</dd></div></dl>
+              <details id="offer-settings">
+                <summary>Offer comparison</summary>
+                <div class="offer-options">
+                  <label for="own-offer">Raaz offer</label><select id="own-offer"></select>
+                  <label for="other-offer">Other offer</label><select id="other-offer"></select>
+                  <button id="apply-offers" class="button light">Apply to next session</button>
+                  <p id="offer-notice" role="status"></p>
+                </div>
+              </details>
+            </section>
+          </div>
+        </div>
+        <section class="panel activity-panel" aria-labelledby="activity-title">
+          <header class="panel-head"><div><p class="eyebrow">SESSION REVIEW</p><h2 id="activity-title">Prompt activity</h2></div><button id="download" class="button light" disabled>Export log</button></header>
+          <ul id="activity" class="activity"><li class="muted">Suggestions will appear here as the session runs.</li></ul>
+        </section>
+      </section>
+
+      <section id="model-page" hidden aria-label="Model and data">
+        <div id="model-stats" class="stat-grid"></div>
+        <section class="panel detail-panel historical">
+          <header class="panel-head"><div><p class="eyebrow">HISTORICAL CALLS</p><h2>Customer journeys</h2></div></header>
+          <div class="table-scroll"><table><thead><tr><th>First call type</th><th>Outcome</th><th>Pairs</th><th>Multiple calls</th><th>Median talk time</th><th>Median first rep line</th></tr></thead><tbody id="journey-table"></tbody></table></div>
+        </section>
+        <section class="panel detail-panel">
+          <header class="panel-head"><div><p class="eyebrow">HELD-OUT CUSTOMERS</p><h2>Action evaluation</h2></div></header>
+          <p id="model-note" class="panel-note"></p>
+          <div class="table-scroll"><table><thead><tr><th>Action</th><th>Training rows</th><th>Evaluation rows</th><th>Correct</th></tr></thead><tbody id="model-table"></tbody></table></div>
+        </section>
+        <section class="panel detail-panel historical">
+          <header class="panel-head"><div><p class="eyebrow">CUSTOMER CONCERNS</p><h2>What was holding them back?</h2></div></header>
+          <p id="blocker-note" class="panel-note"></p>
+          <div class="table-scroll"><table><thead><tr><th>Possible concern</th><th>Purchase pairs</th><th>No-purchase pairs</th><th>Purchase calls</th><th>No-purchase calls</th></tr></thead><tbody id="blocker-table"></tbody></table></div>
+          <details class="audit-details">
+            <summary>What reps said next and how customers responded</summary>
+            <p class="panel-note">Each row links a detected concern to the following rep reply and next customer turn. A positive response here is only a conversation signal, not a purchase prediction.</p>
+            <div class="table-scroll"><table><thead><tr><th>Concern</th><th>Outcome group</th><th>Rep move</th><th>Next customer response</th><th>Pairs</th></tr></thead><tbody id="blocker-reply-table"></tbody></table></div>
+          </details>
+        </section>
+      </section>
+      <section id="prices-page" hidden aria-label="Price book">
+        <section class="panel detail-panel">
+          <header class="panel-head"><div><p class="eyebrow">LOCAL OFFER DATA</p><h2>Plan references</h2></div></header>
+          <p class="panel-note">Only dated, verified offers with a full total can be quoted. Draft entries from screenshots are for reference.</p>
+          <div class="table-scroll"><table><thead><tr><th>Provider / plan</th><th>Total</th><th>Source</th><th>Status</th></tr></thead><tbody id="prices-table"></tbody></table></div>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

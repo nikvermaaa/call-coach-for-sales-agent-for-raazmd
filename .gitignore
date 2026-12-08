@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local runtime, models, and downloaded audio dependencies
+.coach/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Duplicate walkthrough build workspace
+project-walkthrough/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

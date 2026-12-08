@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6eb">
+  <meta name="description" content="Follow a sales rep through a sample call, then see how the team reviews it.">
+  <title>User flow · Raaz MD Call Coach</title>
+  <link rel="icon" href="../art/icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../walkthrough.js" defer></script>
+</head>
+<body data-page="user-flow">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead"><div class="shell masthead-inner">
+    <a class="brand" aria-label="Raaz MD Call Coach" href="../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong>Raaz MD</strong><small>Call Coach</small></span></a>
+    <nav aria-label="Project pages"><a href="../index.html">Brainstorm</a><a href="../user-flow/index.html" aria-current="page">User flow</a><a href="../architecture/index.html">System architecture</a><a href="../dashboard/index.html">Internal dashboard</a></nav>
+  </div></header>
+  <main id="main" class="shell">
+    <header class="intro">
+      <h1>A call from both sides of the desk</h1>
+      <p>Follow a sales rep through a sample call, then see how the team reviews it.</p>
+      <div class="mode-switch" role="group" aria-label="Choose workflow"><button type="button" data-group="0" aria-pressed="true">Sales rep</button><button type="button" data-group="1" aria-pressed="false">Company review</button></div>
+    </header>
+
+    <section id="walkthrough" class="walkthrough" aria-label="User flow interactive walkthrough">
+      <div class="exhibit" id="exhibit" data-kind="call" data-key="open">
+        <div class="scenic-area" aria-hidden="true">
+          <p class="scene-note">Illustrative call</p>
+          <div class="scene-field">
+            <div class="actor" id="actor"><img id="actor-image" src="../art/rep.webp" alt="" width="570" height="440" fetchpriority="high" decoding="async">
+              <span class="typing-feedback"><i></i><i></i><i></i></span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="moving-packet"></span></div>
+            <div class="paper"><span id="paper-kicker">Input</span><strong id="payload">Saved call or recording</strong><div class="waveform"><i style="--value:34%"></i><i style="--value:59%"></i><i style="--value:35%"></i><i style="--value:77%"></i><i style="--value:54%"></i><i style="--value:94%"></i><i style="--value:60%"></i><i style="--value:48%"></i><i style="--value:82%"></i><i style="--value:43%"></i><i style="--value:72%"></i><i style="--value:53%"></i></div></div>
+            <div class="machine"><div class="screen"><strong id="machine-text">Call workspace</strong><div class="screen-lines"><i></i><i></i><i></i></div></div><div class="console-lights"><i></i><i></i></div></div>
+            <div class="result-box">
+              <strong id="outcome">Session ready</strong>
+              <div class="weight-chart" id="weight-chart"><div class="weight-row"><span>Acknowledge affordability</span><i style="--weight:85%"></i></div><div class="weight-row"><span>Offer alternative</span><i style="--weight:37%"></i></div><div class="weight-row"><span>Stay quiet</span><i style="--weight:23%"></i></div></div>
+              <div class="status-chart" id="status-chart"><i style="--value:34%"></i><i style="--value:59%"></i><i style="--value:35%"></i><i style="--value:77%"></i><i style="--value:54%"></i><i style="--value:94%"></i><i style="--value:60%"></i><i style="--value:48%"></i><i style="--value:82%"></i><i style="--value:43%"></i><i style="--value:72%"></i><i style="--value:53%"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-bar">
+          <button type="button" id="play" class="play" aria-label="Play sequence"><span aria-hidden="true" id="play-symbol">▶</span></button>
+          <div class="steps" id="steps" role="group" aria-label="Jump to a step"><button type="button" data-step="0" aria-current="step">Open session</button><button type="button" data-step="1">Follow transcript</button><button type="button" data-step="2">Read the cue</button><button type="button" data-step="3">Review session</button></div>
+          <span id="counter" class="counter">01 / 04</span>
+        </div>
+      </div>
+      <div class="stage-context" id="stage-context" aria-live="polite" aria-atomic="true">
+        <dl class="specs">
+          <div><dt>Input</dt><dd id="input-detail">Saved call or audio</dd></div>
+          <div><dt id="process-label">Process</dt><dd id="process-detail">Session setup</dd></div>
+          <div><dt>Output</dt><dd id="output-detail">Ready to listen</dd></div>
+        </dl>
+        <article class="detail">
+          <div><span id="detail-number" class="eyebrow">STEP 01</span><h2 id="detail-heading">Open a session</h2></div>
+          <div><p id="detail-copy">Choose a saved call to practice, or open Audio input and select a recording. A live pilot uses the same audio session with a connected phone adapter.</p><p id="detail-tech" hidden></p></div>
+        </article>
+      </div>
+      <p class="interaction-note">Select a step or play the sequence</p>
+      <script type="application/json" id="walkthrough-data">{"groups": [{"label": "Sales rep", "kind": "call", "art": "rep", "steps": [{"key": "open", "short": "Open session", "payload": "Saved call or recording", "machine": "Call workspace", "outcome": "Session ready", "specs": ["Saved call or audio", "Session setup", "Ready to listen"], "heading": "Open a session", "detail": "Choose a saved call to practice, or open Audio input and select a recording. A live pilot uses the same audio session with a connected phone adapter.", "tech": ""}, {"key": "listen", "short": "Follow transcript", "payload": "“That’s over my budget.”", "machine": "Customer · 00:18", "outcome": "Rep listens", "specs": ["Customer speech", "Speaker-labeled transcript", "Turn in context"], "heading": "Follow the conversation", "detail": "The transcript separates rep and customer. On AI handoffs the coach waits for the rep to join. In the example, the customer says, “That’s over my budget.”", "tech": ""}, {"key": "cue", "short": "Read the cue", "payload": "“That’s over my budget.”", "machine": "Customer · 00:18", "outcome": "Acknowledge affordability", "specs": ["Budget concern", "Coach suggestion", "Rep decides how to reply"], "heading": "Read the cue and decide", "detail": "The coach suggests acknowledging the budget and checking a shorter option. The rep can use the wording, adapt it, or keep listening.", "tech": ""}, {"key": "finish", "short": "Review session", "payload": "Cue shown · 00:18", "machine": "Prompt activity", "outcome": "Export session log", "specs": ["Prompt events", "Session review", "Action and timing log"], "heading": "Finish and review", "detail": "End the session and open prompt activity. The log shows the cues that appeared and measured timings. Export it for review, or label a specific turn on a saved call.", "tech": ""}]}, {"label": "Company review", "kind": "call", "art": "reviewer", "steps": [{"key": "sample", "short": "Choose calls", "payload": "Saved calls", "machine": "Reviewer workspace", "outcome": "Sample of calls", "specs": ["Saved calls and quiet turns", "Company review", "Comparable examples"], "heading": "Choose calls for review", "detail": "A team reviewer selects saved calls across common concerns and AI handoffs. Include turns where the coach stayed quiet so missed cues can be reviewed.", "tech": ""}, {"key": "audit", "short": "Check the cue", "payload": "Customer · 00:18", "machine": "Speaker, intent and timing", "outcome": "Expected action", "specs": ["Turn and visible cue", "Reviewer checks", "Quality decision"], "heading": "Check what the rep saw", "detail": "Pause at the decision point. Compare the cue with the speaker, their actual intent, any verified offer, and whether the rep had begun their reply.", "tech": ""}, {"key": "label", "short": "Give feedback", "payload": "Budget concern", "machine": "Save feedback", "outcome": "Acknowledge affordability", "specs": ["Reviewer decision", "Reviewer feedback", "Example for training"], "heading": "Give the coach feedback", "detail": "Pause the replay at the moment you want to review. Save what the coach should do there, such as suggest a reply or stay quiet. The team can use your feedback to train the coach.", "tech": ""}, {"key": "raise", "short": "Route the issue", "payload": "Recurring issue", "machine": "Trace the failing layer", "outcome": "Assigned follow-up", "specs": ["Reviewed call and turn", "Failure classification", "Issue for the right owner"], "heading": "Route recurring errors", "detail": "Capture the affected call and turn. Repeated speech or speaker errors go to audio review. Wrong actions go to model or playbook review. Quote errors go to offer verification.", "tech": ""}]}], "initialGroup": 0, "initialStep": 0}</script>
+    </section>
+    <section class="chapter-index" aria-labelledby="chapter-title">
+      <h2 id="chapter-title">Rep and company workflows</h2>
+      <div class="all-group">
+        <h3>Sales rep</h3>
+        <ol>
+          <li>
+            <h4>Open a session</h4>
+            <p>Choose a saved call to practice, or open Audio input and select a recording. A live pilot uses the same audio session with a connected phone adapter.</p>
+          </li>
+          <li>
+            <h4>Follow the conversation</h4>
+            <p>The transcript separates rep and customer. On AI handoffs the coach waits for the rep to join. In the example, the customer says, “That’s over my budget.”</p>
+          </li>
+          <li>
+            <h4>Read the cue and decide</h4>
+            <p>The coach suggests acknowledging the budget and checking a shorter option. The rep can use the wording, adapt it, or keep listening.</p>
+          </li>
+          <li>
+            <h4>Finish and review</h4>
+            <p>End the session and open prompt activity. The log shows the cues that appeared and measured timings. Export it for review, or label a specific turn on a saved call.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="all-group">
+        <h3>Company review</h3>
+        <ol>
+          <li>
+            <h4>Choose calls for review</h4>
+            <p>A team reviewer selects saved calls across common concerns and AI handoffs. Include turns where the coach stayed quiet so missed cues can be reviewed.</p>
+          </li>
+          <li>
+            <h4>Check what the rep saw</h4>
+            <p>Pause at the decision point. Compare the cue with the speaker, their actual intent, any verified offer, and whether the rep had begun their reply.</p>
+          </li>
+          <li>
+            <h4>Give the coach feedback</h4>
+            <p>Pause the replay at the moment you want to review. Save what the coach should do there, such as suggest a reply or stay quiet. The team can use your feedback to train the coach.</p>
+          </li>
+          <li>
+            <h4>Route recurring errors</h4>
+            <p>Capture the affected call and turn. Repeated speech or speaker errors go to audio review. Wrong actions go to model or playbook review. Quote errors go to offer verification.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="next-page"><a href="../architecture/index.html"><small>Continue to</small><strong>System architecture</strong></a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "public_starting_price": {
+    "inr": 2899,
+    "checked_on": "2026-12-08",
+    "source": "https://www.raazmd.com/"
+  },
+  "lab_example": {
+    "combined_inr": 2298,
+    "comprehensive_inr": 1499,
+    "hormone_inr": 799,
+    "source": "User-supplied checkout screenshot · pricings/Pasted Image.png"
+  },
+  "payment_example": {
+    "duration_months": 3,
+    "care_inr": 7499,
+    "labs_inr": 2298,
+    "online_inr": 9797,
+    "cod_upfront_inr": 3296,
+    "cod_at_door_inr": 6750,
+    "cod_fee_inr": 249,
+    "source": "User-supplied checkout screenshot · pricings/Pasted Image (Copy 1).png"
+  }
+}
